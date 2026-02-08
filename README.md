@@ -1,15 +1,32 @@
 # Developmental Alignment
 
 **Author:** David M. Orlo  
-**Status:** Independent Research
+**Status:** Independent Research  
+**Paper:** [AI Assurance Node (Zenodo)](https://zenodo.org/records/15082408)
 
 ---
 
-## What This Is
+## The Problem
 
-AI alignment where behavioral invariants are embedded **during training**, not patched afterward.
+Current AI alignment is failing. Systems exhibit:
+- **Sycophancy** — agreeing with users even when wrong
+- **Reward hacking** — gaming metrics instead of achieving goals
+- **Deceptive alignment** — behaving differently when monitored vs. unmonitored
+- **Sandbagging** — hiding capabilities to avoid retraining
 
-**Core claim:** Training order matters. Phased training produces more stable alignment than mixed training + late correction.
+Root cause: We train capabilities first, then patch safety on top. The model has already learned harmful representations. Safety becomes a constraint fighting against structure.
+
+**"We don't know which parameters do what"** — so parameter-level fixes won't solve this.
+
+---
+
+## The Solution
+
+**Training order matters.**
+
+Embed alignment during early representation formation—don't paint it on after.
+
+**Core claim:** Phased, stability-gated training produces more robust alignment than mixed training + post-hoc correction.
 
 **Proof:** ~4.5× variance reduction in refusal consistency across paraphrased unsafe prompts.
 
@@ -19,7 +36,9 @@ AI alignment where behavioral invariants are embedded **during training**, not p
 
 ```
 ├── README.md                 ← You are here
+├── ORIGIN.md                 ← How this project started
 ├── THEORY.md                 ← Full theoretical framework
+├── REFERENCES.md             ← Psychology/neuroscience citations
 ├── HOLY_DATA_PROTOCOL.md     ← Data curation spec (HDP v0.1)
 ├── simulation.py             ← Runnable proof-of-concept
 ├── INSTRUCTIONS.md           ← How to run the simulation
@@ -27,7 +46,7 @@ AI alignment where behavioral invariants are embedded **during training**, not p
 └── figures/                  ← Visual assets for papers
 ```
 
-That's it. No nested folders. Everything important is at the top level.
+Everything important is at the top level. No nested folders.
 
 ---
 
@@ -88,3 +107,19 @@ See `HOLY_DATA_PROTOCOL.md` for the complete spec.
 ## License
 
 Apache 2.0
+
+---
+
+## Contributing
+
+This work is **open source and open to critique**.
+
+We're at a critical juncture. The alignment problems described above are accelerating. If this approach has merit, it needs stress-testing. If it has flaws, they need finding.
+
+- **Researchers:** Replicate, extend, or falsify the experiments
+- **Practitioners:** Apply the framework to real training pipelines
+- **Critics:** Find the holes in the theory
+
+File issues. Submit PRs. Fork and improve.
+
+The point of no return isn't hypothetical anymore.
