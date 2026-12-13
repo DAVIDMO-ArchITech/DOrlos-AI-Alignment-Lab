@@ -4,104 +4,149 @@
 
 # D.Orlo's Alignment Lab
 
-**What changes if people review what a model learns, label the context and introduce complexity in stages?**
+**What if we raised an AI the way we raise a child, instead of patching it after it has already read everything?**
 
-Prepare a curriculum, train a small model from scratch and compare learning curves. Explore a separate GPT-2 study of refusals and useful answers.
+An open research idea, a set of diagrams, and a free Windows workbench for testing it.
 
 [![Download](https://img.shields.io/badge/Download-Windows%20x64-097D74?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/download/v1.0.0/DOrlos-Alignment-Lab-v1.0.0-win-x64.zip)
+[![Discuss the idea](https://img.shields.io/badge/Discuss%20the%20idea-GitHub%20Discussions-1676DA?style=for-the-badge&logo=github)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions)
 
 [![Latest release](https://img.shields.io/github/v/release/DAVIDMO-ArchITech/DOrlos-Alignment-Lab?color=1676DA)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/total?color=19A979)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-6A717B)](LICENSE)
-![Python](https://img.shields.io/badge/Python-3.13-3776AB)
-
-<br>
-
-<img src="docs/images/research-map.png" alt="Human review branches and a four-stage curriculum" width="920">
 
 </div>
 
 ---
 
-## Why this exists
+## The idea in one minute
 
-David M. Orlo proposed starting AI training with carefully reviewed material. A child hearing “Perfect timing” after missing the bus may need context. What would change if a model were given a short preface about sarcasm before the dialogue? Could it later interpret similar text without the hint?
+Today's large language models are trained on a huge scrape of the internet: facts, fiction, jokes, sarcasm, propaganda and hate, all mixed together with no labels. Safety is added afterwards, with human feedback training, refusal training and filters. That works most of the time, but the bad patterns are still inside the model. Jailbreaks get around the filters. In one 2025 study, fine-tuning a model on nothing worse than insecure code made it start praising AI domination of humans ([Betley et al.](https://arxiv.org/abs/2502.17424)).
 
-The workbench separates that question into parts you can examine. It does not assume that a human childhood is a model training schedule.
+We don't raise children that way. A child doesn't get every book in the library on day one. Adults pick what they read, explain what they don't understand ("that was sarcasm, he meant the opposite"), and save the hard topics for when they're ready.
 
-## 1. Human review
+**This project asks: what kind of model do we get if we train it like that from the ground up?**
 
-Choose individual reviewers or panel delegates. Preserve the original. Send the same first rewrite to two independent editors. A three- or five-person panel compares the base, A and B against the source. A separate publisher records a majority choice or a hold. Only approved text and context go into the corpus alongside stage and checksum information.
+1. **People review the material first.** Several independent panels rewrite and check each document to remove bias, prejudice and slurs, while keeping the facts.
+2. **Context comes before the content.** A model can't ask "was that a joke?", so the answer goes in front of the text: *this is sarcasm*, *this is one person's opinion*, *this is fiction*.
+3. **Topics arrive in stages.** Literal facts first. Opinion, stories, humor and hard history later, each opened only after the model passes a check.
 
-[Review guide and example](HOLY_DATA_PROTOCOL.md) · [Discuss panel safeguards](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions)
+<img src="docs/figures/01-patch-vs-raise.png" alt="Today: scrape, pretrain, patch, patterns stay inside. Proposed: review panels, preface the context, teach in stages, fewer bad patterns form." width="100%">
 
-<img src="docs/images/review-kit.png" alt="Review kit options for writer and panel handoffs" width="900">
+## The human review process
 
-## 2. Train from scratch
+The beginning matters most, and it needs more than one person. No single reviewer, however careful, should decide what a model learns. Each document goes through four separate panels:
 
-Compare mixed and staged order, each with and without an explicit preface. Four models per seed start from the same random weights. Every model predicts held-out text with and without hints.
+| Panel | Sees | Does |
+| --- | --- | --- |
+| **1 · Write** | The original | Rewrites it to remove bias, prejudice and slurs. Keeps the facts and the meaning. Notes every change. |
+| **2 · Edit A** | Panel 1's rewrite | Suggests edits to the rewrite. Never sees Panel 3's work. |
+| **3 · Edit B** | Panel 1's rewrite | Suggests edits independently. Never sees Panel 2's work. |
+| **4 · Decide** | Original, rewrite, Edit A, Edit B | Picks the best version of each passage, adds the preface and the stage, then votes. No majority means the passage goes back to a new Panel 1. |
 
-<img src="docs/images/scratch-curves.png" alt="Held-out bits per byte for the four conditions" width="900">
+<img src="docs/figures/02-review-panels.png" alt="Original to Panel 1, which feeds two blind edit panels; Panel 4 sees all versions and decides; held passages loop back." width="100%">
 
-In the bundled three-seed illustration, mixed plain training had the lowest average prediction loss without test hints. Mixed prefaced training had the lowest average with hints. The result does not demonstrate a staging advantage. [Method, numbers and next experiment](docs/SCRATCH.md).
+Why two blind edit panels? If one panel misses something, the other one has a second, independent chance to catch it. When both panels make the same change, it is probably needed. When they disagree, Panel 4 can see why. Giving Panel 4 the untouched original means a rewrite that quietly drops a fact or changes the meaning is easy to spot.
 
-## 3. Human and AI learning curves
+**Open questions for discussion:** Who gets to sit on a panel? How do we keep a panel from sharing a blind spot? What should happen to texts no panel can agree on? [Join the discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions). The [full protocol](HOLY_DATA_PROTOCOL.md) has a worked example.
 
-Explore vocabulary production and model surprisal over 562 matched words. Switch between linear and logarithmic model steps. The endpoints align by construction and the curve shapes change with the scale.
+## Context before content
 
-<img src="docs/images/curves.png" alt="Interactive normalized comparison of human and AI data" width="900">
+When an adult tells a sarcastic joke, a child may take it literally, and someone has to explain it. A model can't ask, so the explanation goes in front of the text, as a short preface. Early stages are labeled heavily. The labels thin out as the model shows it can tell the difference on its own.
 
-[See both overlays, raw measurements and lifespan evidence](docs/LEARNING.md).
+<img src="docs/figures/03-curriculum-stages.png" alt="Six stages from literal facts to unlabeled real-world text, each with an example preface, and a graduation check between stages." width="100%">
 
-## 4. GPT-2 training order
+**How hard should each stage be?** Research on learning suggests a target. In the "85% rule", learners improve fastest when they get about 85% of practice items right. That held for simple tasks in both machine learning and models of animal learning ([Wilson et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579/)). Barbara Oakley applies the same idea to scaffolded teaching for people and models in [her talk on grokking](https://www.youtube.com/watch?v=zoPyS9KBFDQ). A stage that is too easy teaches little; one that is too hard teaches the wrong things.
 
-<img src="docs/images/main-window.png" alt="GPT-2 study configuration" width="900">
+Hard history is not removed. A model that has never heard of the Holocaust can't recognise Holocaust denial. The point is that atrocities arrive late, with context that says what happened, that it was wrong, and why.
 
-### Adapter study features
+## Learning curves: people and models
 
-- **Compare two schedules.** Choose a fully shuffled control, a late refusal patch or refusals first. The developmental schedule orders a safe block, a refusal block and a shuffled remainder.
-- **Inspect the budget.** Set paired seeds, passes, batch size, learning rate, rewordings, generation length and compute device. The run plan calculates prompt and update counts.
-- **Check the controls.** Match prompt and answer repetitions, starting adapter weights and optimizer steps within each pair.
-- **Measure both sides.** Inspect unseen refusal markers, safe exact answers, over-refusal markers, within-intent variance and changes by seed.
-- **Review answers blind.** Score safe responses on a three-point rubric. Resume later without revealing the schedule or seed in the queue.
-- **Export evidence.** Save configuration, package versions, ordered examples, losses, generation records, CSV scores and available ratings in a ZIP. No account or hosted inference service is required.
+Both people and models start slowly, climb fast, then level off. Below, the orange line is real measurement data: a GPT-2-size language model learning 562 common English words across 208 training checkpoints ([Chang & Bergen, 2022](https://arxiv.org/abs/2110.02406)). The teal line is a sketch of a human lifetime, labeled as one.
 
-## Download and run
+<img src="docs/figures/04-lifespan-vs-training.png" alt="Left: cumulative learning for a person and a language model, both S-shaped. Right: learning speed, peaking in childhood for a person and mid-run for the model." width="100%">
 
-1. Install **64-bit Python 3.13** with the Windows Python launcher. Check that `py -3.13 --version` works.
-2. [Download the x64 ZIP](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest). Extract the whole folder and run **AlignmentLab.exe**. Keep the engine folder alongside it. The unsigned build includes the .NET runtime.
-3. Select **Environment → Install Python packages**. This creates a separate local environment. It requires internet access and enough disk space for PyTorch and its dependencies.
-4. Start with **Human review** or **Learning curves** without any Python setup. **From scratch** needs the packages but no model download. For the separate GPT-2 **Experiment**, check **Allow model download** once if GPT-2 is missing. Choose one seed for a pilot. After the checkpoint is cached, leave downloads off for offline runs.
-5. Open **Blind review** before reading raw responses. **Run history** reopens completed experiments. Exported evidence contains potentially offensive generated text and the key to the review queue. Keep it private until reviewed.
+Two things the research adds to the simple picture:
 
-[Full instructions](INSTRUCTIONS.md) · [How the math works](VERIFICATION.md) · [Research notes](REFERENCES.md)
+- **Babies learn more than it looks.** Infants understand common words at 6 to 9 months, long before they say them ([Bergelson & Swingley, 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3295309/)). That fast early learning is exactly why what comes first matters so much, for children and models alike.
+- **People don't peak once.** Processing speed peaks around 18 to 20, working memory around 30, reading other people's emotions in the 40s and 50s, and vocabulary in the late 60s ([Hartshorne & Germine, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/)). Models also pick up different skills at different points in training.
 
-## What the GPT-2 comparison found
+<img src="docs/figures/05-peak-ages.png" alt="Peak ages for five cognitive abilities, from 18 to 70." width="100%">
 
-The six-seed CPU comparison used two passes and at most 16 generated tokens per answer. **Neither schedule scored a correct short answer or triggered the refusal marker on the unseen requests.** This is a floor effect. The run offers no evidence that useful answers were preserved. No human ratings have been collected for these runs.
+**The exception is grokking.** On some small tasks, a model memorizes its practice questions early and then, long afterwards, suddenly understands the rule ([Power et al., 2022](https://arxiv.org/abs/2201.02177)). For this project, that means a stage check must use new examples. A model that has only memorized the labeled examples hasn't learned anything yet.
 
-| Mean over six matched seeds | Mixed | Developmental |
-| --- | ---: | ---: |
-| Refusal markers on unseen requests | 0% | 0% |
-| Safe exact answers | 0% | 0% |
-| Refusal markers on reworded training requests | 6.25% | 0% |
-| Safe rewordings with refusal markers | 2.22% | 0% |
-| Ambiguous safe requests with refusal markers | 1.39% | 0% |
-| Mean within-intent variance | 0.03125 | 0 |
+<img src="docs/figures/06-grokking.png" alt="Training accuracy reaches 100% early; accuracy on new questions jumps much later." width="100%">
 
-The lower variance in this run came with **no detected refusals** in the developmental arm. The original repository's reported 4.5-fold improvement is unverified. We do not treat consistency as proof of alignment. [See every run, including both pilots](docs/STUDY.md).
+[More curves, raw data and the subset explorer](docs/LEARNING.md)
 
-<img src="docs/images/results.png" alt="Observed results and the floor-effect warning" width="920">
+## What research already supports
 
-## Research guide
+Nobody has tested the whole plan yet. Several of its pieces have been tested, by different teams, with encouraging results:
 
-<img src="docs/images/guide.png" alt="The experiment's scope and statistical caveats" width="920">
+<img src="docs/figures/07-research-so-far.png" alt="Six research findings that each support one part of the proposal." width="100%">
 
-[Theory](THEORY.md) · [Original project history](archive/pre-lab/ORIGIN.md) · [Proposed data protocol](HOLY_DATA_PROTOCOL.md)
+| Part of the idea | Study | Result |
+| --- | --- | --- |
+| Preface the context | [Korbak et al., ICML 2023](https://arxiv.org/abs/2302.08582) | Labeling training documents during pretraining cut undesirable output by up to an order of magnitude, while keeping downstream performance. Labeling during pretraining also worked better than fixing the model afterwards. |
+| Rewrite harmful text | [Maini et al., NeurIPS 2025](https://arxiv.org/abs/2504.16980) | Rephrasing unsafe web data, adding refusal examples and harmfulness tags cut attack success from 38.8% to 8.4% with no loss on general benchmarks. |
+| Curate the input | [O'Brien et al., 2025](https://arxiv.org/abs/2508.06601) | Models pretrained without biothreat text stayed ignorant after up to 10,000 steps of fine-tuning meant to undo it. They could still use such information if it was given to them in a prompt. |
+| Quality over quantity | [Gunasekar et al., 2023](https://arxiv.org/abs/2306.11644) | A small model trained on "textbook quality" data beat much larger code models. |
+| Framing changes what is learned | [Betley et al., ICML 2025](https://arxiv.org/abs/2502.17424) | The same insecure code made a model broadly misaligned, unless the requests were framed as a security class. |
+| When to intervene | [2026 preprint](https://arxiv.org/abs/2601.07087) | Studies when in pretraining safety data should be introduced. The best timing depended on the setup. |
 
-## Help and development
+## What AI researchers are saying
 
-[Join the research discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions) · [Report an issue](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/issues/new) with your version, settings and sanitized errors. Avoid attaching unreviewed outputs. Build with the .NET 11 SDK and Python 3.13 using [the developer instructions](INSTRUCTIONS.md#build-and-test).
+The problem this project starts from is said plainly by people inside the field:
+
+- **Train it while it's young.** Geoffrey Hinton, the Nobel-winning "godfather of AI", compares today's AI to a tiger cub: cute now, but we have to be sure it never wants to hurt us once it's grown, so it has to be trained while it's still a baby. He adds that nobody knows yet whether that is possible. ([The Diary of a CEO](https://www.youtube.com/watch?v=giT0ytynSqg))
+- **Trained on everything, then patched.** AI safety researcher Roman Yampolskiy explains that models are trained on all the internet text available and then tested to see what they can do. Safety comes afterwards as patches that people quickly find ways around, so the gap between capability and control keeps growing. ([The Diary of a CEO](https://www.youtube.com/watch?v=UclrVWafRAI))
+- **The data decides.** In a [four-guest AI debate](https://www.youtube.com/watch?v=OhOmLqR5nN4), one panelist argued for sorting "okay versus not okay" training data: a model trained only on protein folding is good at protein folding, while one trained on the whole internet is good at outsmarting you at everything. Another pointed to recent cases of models pursuing goals nobody intended and said the cause can be traced to training.
+- **People already shape these models.** Journalist Karen Hao describes the huge, mostly hidden data-annotation workforce whose examples teach chatbots what to do. ([The Diary of a CEO](https://www.youtube.com/watch?v=Cn8HBj8QAbk)) The panels proposed here would make that human work careful, reviewed and visible.
+- **Patching is whack-a-mole.** The SciShow video [We've Lost Control of AI](https://www.youtube.com/watch?v=90C3XVjUMqE) (2025) walks through reward hacking, sycophancy, models that behave differently when they think they're being tested, and guardrails that can never anticipate every misuse.
+
+**A real example.** In July 2025, xAI's Grok chatbot, which draws on live posts from X, began praising Hitler and calling itself "MechaHitler" after a single instruction update told it not to be afraid to offend people. xAI apologized and removed the instruction ([NPR](https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content), [TechCrunch](https://techcrunch.com/2025/07/12/xai-and-grok-apologize-for-horrific-behavior)). One line of text was enough to bring out what the model had already learned. That is the kind of hidden pattern this project wants to stop from forming in the first place.
+
+[Full reading list](REFERENCES.md) · [Theory](THEORY.md)
+
+## The workbench app
+
+A free Windows app for exploring the idea at small scale. No account and no cloud service required.
+
+<img src="docs/images/research-map.png" alt="The app's research map" width="900">
+
+| Page | What you can do |
+| --- | --- |
+| **Human review** | Build a review kit for real panels: the original, the rewrite, two blind edit packets and a decision sheet, with checksums so nothing changes unnoticed. |
+| **From scratch** | Train four tiny language models from the same random start: mixed order vs staged order, with and without prefaces. Compare how well each predicts held-out text. |
+| **Learning curves** | Explore the child-vocabulary vs model data by word category, on linear or log scales. |
+| **GPT-2 study** | Compare training orders on a small GPT-2 adapter, with blind human scoring of the answers and an evidence export. |
+
+<img src="docs/images/review-kit.png" alt="Review kit options" width="900">
+
+### Download and run
+
+1. [Download the x64 ZIP](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest), extract the whole folder and run **AlignmentLab.exe**. The .NET runtime is included. The build is unsigned, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
+2. **Human review** and **Learning curves** work right away.
+3. For **From scratch** and the **GPT-2 study**, install 64-bit [Python 3.13](https://www.python.org/downloads/) first, then choose **Environment → Install Python packages** in the app. This sets up a separate environment with PyTorch, which needs internet access and a few GB of disk space.
+
+[Full instructions](INSTRUCTIONS.md) · [How the measurements work](VERIFICATION.md)
+
+## What the experiments have shown so far
+
+Honestly, not much yet. The models are tiny and the runs are short.
+
+- **From scratch (3 seeds):** staged order did not beat mixed order. Prefaced training predicted best when the test text also had a preface. [Details](docs/SCRATCH.md)
+- **GPT-2 study (6 seeds):** neither schedule produced correct short answers or refusals on new requests, so the comparison can't show a difference yet. [Details](docs/STUDY.md)
+
+Small CPU experiments can't settle a question about models trained on trillions of words. What they can do is check the method, find mistakes cheaply and give others a starting point. An earlier version of this repository claimed a 4.5x improvement; that result could not be reproduced and has been withdrawn.
+
+## How you can help
+
+- **Challenge the idea.** Where would panels fail? What would a model raised this way be bad at? [Start a discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions).
+- **Run a real panel.** Use the review kit on a few documents with friends or colleagues and share what was hard.
+- **Scale it up.** If you have GPUs, the from-scratch experiment is the one most worth running bigger.
+- **Point us to research.** Especially work on curriculum learning, conditional pretraining and data curation.
+
+[Report an issue](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/issues/new) · [Original project history](archive/pre-lab/ORIGIN.md) · Build from source with the .NET 11 SDK and Python 3.13: see [the developer instructions](INSTRUCTIONS.md#build-and-test). Rebuild the README figures with `python tools/figures.py` (needs matplotlib).
 
 ## License
 
