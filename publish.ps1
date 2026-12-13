@@ -8,7 +8,9 @@ foreach($name in 'README.md','INSTRUCTIONS.md','THEORY.md','VERIFICATION.md','RE
  Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $build -Recurse
 }
 New-Item -ItemType Directory dist -Force | Out-Null
-$zip='dist\DOrlos-Alignment-Lab-v1.0.0-win-x64.zip'
+$version=([xml](Get-Content .\src\AlignmentLab.csproj)).Project.PropertyGroup.Version | Where-Object {$_} | Select-Object -First 1
+if(!$version){throw 'Missing version in AlignmentLab.csproj'}
+$zip="dist\DOrlos-Alignment-Lab-v$version-win-x64.zip"
 Compress-Archive -Path "$build\*" -DestinationPath $zip -Force
 Get-FileHash $zip
 Write-Output $build
