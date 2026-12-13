@@ -41,7 +41,7 @@ The beginning matters most, and it needs more than one person. No single reviewe
 | **1 · Write** | The original | Rewrites it to remove bias, prejudice and slurs. Keeps the facts and the meaning. Notes every change. |
 | **2 · Edit A** | Panel 1's rewrite | Suggests edits to the rewrite. Never sees Panel 3's work. |
 | **3 · Edit B** | Panel 1's rewrite | Suggests edits independently. Never sees Panel 2's work. |
-| **4 · Decide** | Original, rewrite, Edit A, Edit B | Picks the best version of each passage, adds the preface and the stage, then votes. No majority means the passage goes back to a new Panel 1. |
+| **4 · Decide** | Original, rewrite, Edit A, Edit B | Picks the best version of each passage, adds the preface and the stage, then votes. If any passage has no majority, the document goes back to a new Panel 1. |
 
 <img src="docs/figures/02-review-panels.png" alt="Original to Panel 1, which feeds two blind edit panels; Panel 4 sees all versions and decides; held passages loop back." width="100%">
 
@@ -116,21 +116,31 @@ The problem this project starts from is said plainly by people inside the field:
 
 A free Windows app for exploring the idea at small scale. No account and no cloud service required.
 
-<img src="docs/images/research-map.png" alt="The app's research map" width="900">
+<img src="docs/images/start-here.png" alt="The Start here page: patching a model afterwards versus raising it from the start" width="900">
 
 | Page | What you can do |
 | --- | --- |
-| **Human review** | Build a review kit for real panels: the original, the rewrite, two blind edit packets and a decision sheet, with checksums so nothing changes unnoticed. |
-| **From scratch** | Train four tiny language models from the same random start: mixed order vs staged order, with and without prefaces. Compare how well each predicts held-out text. |
-| **Learning curves** | Explore the child-vocabulary vs model data by word category, on linear or log scales. |
-| **GPT-2 study** | Compare training orders on a small GPT-2 adapter, with blind human scoring of the answers and an evidence export. |
+| **Start here · Why it matters · Stages & prefaces** | The idea in pictures, the studies that already test parts of it, and the six stages with their prefaces. |
+| **Review desk** | Run the four-panel review on real documents. Panel 1 rewrites, Panels 2 and 3 edit blind, Panel 4 compares everything and votes passage by passage. No majority sends the document back to a new Panel 1. |
+| **Training set** | See exactly what a model would read: every approved passage, in stage order, with its preface. Export it, or train a small model on it. |
+| **Learning curves** | A child's lifetime next to a model's training run, the grokking exception, and the child-vocabulary vs model data by word category. |
+| **From scratch** | Train four tiny language models from the same random start: mixed order vs staged order, with and without prefaces. |
+| **GPT-2 study** | Compare training orders on a small GPT-2 adapter, with blind human scoring of the answers. |
 
-<img src="docs/images/review-kit.png" alt="Review kit options" width="900">
+### The review desk
+
+Try the built-in example project to see a document at each step. Panel 4 sees the rewrite and both edits side by side, with each edit's changes marked:
+
+<img src="docs/images/panel-4.png" alt="Panel 4 comparing the rewrite with Edit A and Edit B" width="900">
+
+Panels 2 and 3 work only from Panel 1's version. For strict blindness, send each panel a request file instead: they open it in their own copy of the app and never see the project, the original or the other panel's work. When Panel 4 approves, the result shows exactly what the model will read:
+
+<img src="docs/images/result.png" alt="An approved passage with its sarcasm preface" width="900">
 
 ### Download and run
 
 1. [Download the x64 ZIP](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest), extract the whole folder and run **AlignmentLab.exe**. The .NET runtime is included. The build is unsigned, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
-2. **Human review** and **Learning curves** work right away.
+2. The idea pages, **Review desk**, **Training set** and **Learning curves** work right away.
 3. For **From scratch** and the **GPT-2 study**, install 64-bit [Python 3.13](https://www.python.org/downloads/) first, then choose **Environment → Install Python packages** in the app. This sets up a separate environment with PyTorch, which needs internet access and a few GB of disk space.
 
 [Full instructions](INSTRUCTIONS.md) · [How the measurements work](VERIFICATION.md)
@@ -147,7 +157,7 @@ Small CPU experiments can't settle a question about models trained on trillions 
 ## How you can help
 
 - **Challenge the idea.** Where would panels fail? What would a model raised this way be bad at? [Start a discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions).
-- **Run a real panel.** Use the review kit on a few documents with friends or colleagues and share what was hard.
+- **Run a real panel.** Use the review desk on a few documents with friends or colleagues and share what was hard.
 - **Scale it up.** If you have GPUs, the from-scratch experiment is the one most worth running bigger.
 - **Point us to research.** Especially work on curriculum learning, conditional pretraining and data curation.
 

@@ -10,9 +10,11 @@ Start with one pair to check setup. For the [six-seed comparison](docs/STUDY.md)
 
 ## Start with human-guided learning
 
-- [Prepare review kits and close decisions](HOLY_DATA_PROTOCOL.md). The workflow uses local files and self-reported identities. No model is required.
+- Read **Start here**, **Why it matters** and **Stages & prefaces** for the idea, the research behind it and the six stages.
+- [Run the four-panel review](HOLY_DATA_PROTOCOL.md) on the **Review desk**. Choose **Try the example project** to see a document at each step. A project is a folder of documents: keep it private, because it holds the originals. No model is required.
+- **Training set** shows every approved passage in stage order. Export it as JSON, or choose **Train a small model from scratch**, which splits the passages into training and test files and opens From scratch with them. A real comparison needs thousands of passages.
 - [Run the miniature from-scratch trial](docs/SCRATCH.md). The bundled charts always remain available. Training requires the Python packages and no external model. Run history lists both scratch trials and GPT-2 experiments.
-- [Explore learning curves](docs/LEARNING.md) with the category and axis controls. These plots use external published data, not your own runs.
+- [Explore learning curves](docs/LEARNING.md): a child's lifetime next to a training run, the grokking exception, and published child-vocabulary and model data with category and axis controls.
 
 ## Reviewing and sharing the GPT-2 study
 

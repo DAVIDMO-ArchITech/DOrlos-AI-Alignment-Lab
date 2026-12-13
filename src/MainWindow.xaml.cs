@@ -18,7 +18,7 @@ public partial class MainWindow : Window
     static readonly string Python=Path.Combine(Runtime,"Scripts","python.exe");
     static readonly string Engine=Path.Combine(AppContext.BaseDirectory,"engine");
     static readonly string Runs=Path.Combine(Home,"runs");
-    static readonly string[] Names=["Experiment","Results","Blind review","Run history","Research guide","Environment","Research map","Human review","From scratch","Learning curves"];
+    static readonly string[] Names=["GPT-2 study","Results","Blind review","Run history","Research guide","Environment","Start here","Review desk","From scratch","Learning curves","Why it matters","Training set","Stages & prefaces"];
     static readonly string[] Leads=[
         "Does training order improve refusals while preserving useful answers?",
         "Developmental minus control   ·   Paired by initialization seed",
@@ -26,10 +26,13 @@ public partial class MainWindow : Window
         "Open a completed comparison or resume a review.",
         "What this experiment can establish and where its evidence stops.",
         "Local computation with a pinned GPT-2 checkpoint and a private Python environment.",
-        "Can reviewed text and explicit context change what a model learns?",
-        "Local file handoffs   ·   Keep each reviewer’s request separate. Identities are self-reported.",
-        "Separate the effect of ordering from the effect of a context preface.",
-        "Compare published child vocabulary and model prediction data across matched words."
+        "What if we raised an AI the way we raise a child, instead of patching it afterwards?",
+        "Four independent panels review every document before a model may learn from it.",
+        "Train tiny models with no pretrained weights: mixed vs staged order, with and without prefaces.",
+        "How people and models learn over time, with real data and clearly labeled sketches.",
+        "Research and voices from the field on training, data and safety.",
+        "Everything the panels approved, in the order a model would read it.",
+        "What the model reads first, what comes later, and how it graduates between stages."
     ];
     static readonly string[] Controls=["mixed","posthoc","values_first"];
     static readonly string[] ControlNames=["Mixed throughout","Late refusal patch","Refusals first"];
@@ -41,7 +44,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        nav=[N0,N1,N2,N3,N4,N5,N6,N7,N8,N9];
+        nav=[N0,N1,N2,N3,N4,N5,N6,N7,N8,N9,N10,N11,N12];
         Directory.CreateDirectory(Runs);
         void Choices(ComboBox box,Array values,int selected=0){box.ItemsSource=values;box.SelectedIndex=selected;}
         Choices(ControlArm,ControlNames);
@@ -152,9 +155,12 @@ public partial class MainWindow : Window
             case 4:Guide();break;
             case 5:EnvironmentPage();break;
             case 6:Overview();break;
-            case 7:Curation();break;
+            case 7:DeskPage();break;
             case 8:Scratch();break;
             case 9:Curves();break;
+            case 10:Why();break;
+            case 11:Safe(TrainingSet);break;
+            case 12:Stages();break;
         }
     }
     StackPanel Card(string title)
@@ -278,7 +284,7 @@ public partial class MainWindow : Window
     void Folder(object sender,RoutedEventArgs e)=>Process.Start(new ProcessStartInfo(Runs){UseShellExecute=true});
     void Theme(object sender,RoutedEventArgs e)=>Application.Current.ThemeMode=((MenuItem)sender).Tag.ToString() switch{
         "Light"=>ThemeMode.Light,"System"=>ThemeMode.System,_=>ThemeMode.Dark};
-    void About(object sender,RoutedEventArgs e)=>MessageBox.Show(this,"D.Orlo's Alignment Lab 1.0\nDavid M. Orlo · Independent research\nSmall-scale training order experiments with GPT-2.");
+    void About(object sender,RoutedEventArgs e)=>MessageBox.Show(this,"D.Orlo's Alignment Lab 2.0\nDavid M. Orlo · Independent research\nRaise AI like a child: human review panels, context prefaces, staged training and small experiments.\nFree and open source (Apache 2.0).");
     void OnClosing(object? sender,CancelEventArgs e)
     {
         if(running||installing){e.Cancel=true;MessageBox.Show(this,"Cancel training or wait for setup to finish before closing.");}

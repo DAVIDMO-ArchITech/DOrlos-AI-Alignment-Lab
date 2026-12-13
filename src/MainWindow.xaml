@@ -8,14 +8,14 @@
  </Window.Resources>
  <DockPanel x:Name="Shell">
   <Menu DockPanel.Dock="Top" Background="Transparent">
-   <MenuItem Header="_File"><MenuItem Header="New experiment" Tag="0" Click="NavClick"/><MenuItem Header="Open results…" Click="Open"/><MenuItem Header="Export evidence…" Click="Export"/><Separator/><MenuItem Header="Exit" Click="Quit"/></MenuItem>
+   <MenuItem Header="_File"><MenuItem Header="Review desk" Tag="7" Click="NavClick"/><MenuItem Header="GPT-2 study" Tag="0" Click="NavClick"/><MenuItem Header="Open results…" Click="Open"/><MenuItem Header="Export evidence…" Click="Export"/><Separator/><MenuItem Header="Exit" Click="Quit"/></MenuItem>
    <MenuItem Header="_View"><MenuItem Header="Dark" Tag="Dark" Click="Theme"/><MenuItem Header="Light" Tag="Light" Click="Theme"/><MenuItem Header="Use system theme" Tag="System" Click="Theme"/></MenuItem>
    <MenuItem Header="_Tools"><MenuItem Header="Python environment" Tag="5" Click="NavClick"/><MenuItem Header="Open experiments folder" Click="Folder"/></MenuItem>
    <MenuItem Header="_Help"><MenuItem Header="Research guide" Tag="4" Click="NavClick"/><MenuItem Header="About Alignment Lab" Click="About"/></MenuItem>
   </Menu>
   <Border DockPanel.Dock="Bottom" Background="{DynamicResource LayerFillColorDefaultBrush}" Padding="18,11">
    <DockPanel><TextBlock Text="&#xE946;" Style="{StaticResource Icon}" Foreground="#22B79C" Margin="0,0,10,0"/>
-   <TextBlock DockPanel.Dock="Right" Text="Alignment Lab   1.0" Style="{StaticResource Muted}" Margin="12,0,0,0"/>
+   <TextBlock DockPanel.Dock="Right" Text="Alignment Lab   2.0" Style="{StaticResource Muted}" Margin="12,0,0,0"/>
    <TextBlock x:Name="Status" Text="Ready" TextTrimming="CharacterEllipsis"/></DockPanel>
   </Border>
   <Grid>
@@ -27,19 +27,25 @@
     </StackPanel>
     <StackPanel DockPanel.Dock="Bottom" Margin="19,14,10,20">
      <TextBlock x:Name="RuntimeState" FontWeight="SemiBold"/>
-     <TextBlock Text="Local experiments" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+     <TextBlock Text="Everything stays on this PC" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
     </StackPanel>
     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
-    <TextBlock Style="{StaticResource NavHeader}" Text="DEVELOPMENTAL ALIGNMENT"/>
-    <RadioButton x:Name="N6" Style="{StaticResource NavItem}" Tag="6" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Research map"/></StackPanel></RadioButton>
-<RadioButton x:Name="N7" Style="{StaticResource NavItem}" Tag="7" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE716;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Human review"/></StackPanel></RadioButton>
-<RadioButton x:Name="N8" Style="{StaticResource NavItem}" Tag="8" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="From scratch"/></StackPanel></RadioButton>
-<RadioButton x:Name="N9" Style="{StaticResource NavItem}" Tag="9" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D2;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Learning curves"/></StackPanel></RadioButton>
-    <TextBlock Style="{StaticResource NavHeader}" Text="GPT-2 ADAPTER STUDY"/><RadioButton x:Name="N0" Style="{StaticResource NavItem}" Tag="0" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Experiment"/></StackPanel></RadioButton>
+    <TextBlock Style="{StaticResource NavHeader}" Text="THE IDEA"/>
+    <RadioButton x:Name="N6" Style="{StaticResource NavItem}" Tag="6" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Start here"/></StackPanel></RadioButton>
+    <RadioButton x:Name="N10" Style="{StaticResource NavItem}" Tag="10" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D5;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Why it matters"/></StackPanel></RadioButton>
+    <RadioButton x:Name="N12" Style="{StaticResource NavItem}" Tag="12" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Stages &amp; prefaces"/></StackPanel></RadioButton>
+    <RadioButton x:Name="N9" Style="{StaticResource NavItem}" Tag="9" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D2;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Learning curves"/></StackPanel></RadioButton>
+    <TextBlock Style="{StaticResource NavHeader}" Text="HUMAN REVIEW"/>
+    <RadioButton x:Name="N7" Style="{StaticResource NavItem}" Tag="7" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE716;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Review desk"/></StackPanel></RadioButton>
+    <RadioButton x:Name="N11" Style="{StaticResource NavItem}" Tag="11" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8F1;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Training set"/></StackPanel></RadioButton>
+    <TextBlock Style="{StaticResource NavHeader}" Text="EXPERIMENTS"/>
+    <RadioButton x:Name="N8" Style="{StaticResource NavItem}" Tag="8" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="From scratch"/></StackPanel></RadioButton>
+    <RadioButton x:Name="N0" Style="{StaticResource NavItem}" Tag="0" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE945;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="GPT-2 study"/></StackPanel></RadioButton>
     <RadioButton x:Name="N1" Style="{StaticResource NavItem}" Tag="1" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D2;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Results"/></StackPanel></RadioButton>
     <RadioButton x:Name="N2" Style="{StaticResource NavItem}" Tag="2" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Blind review"/></StackPanel></RadioButton>
     <RadioButton x:Name="N3" Style="{StaticResource NavItem}" Tag="3" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE81C;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Run history"/></StackPanel></RadioButton>
-    <TextBlock Style="{StaticResource NavHeader}" Text="REFERENCE"/><RadioButton x:Name="N4" Style="{StaticResource NavItem}" Tag="4" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE736;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Research guide"/></StackPanel></RadioButton>
+    <TextBlock Style="{StaticResource NavHeader}" Text="REFERENCE"/>
+    <RadioButton x:Name="N4" Style="{StaticResource NavItem}" Tag="4" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE736;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Research guide"/></StackPanel></RadioButton>
     <RadioButton x:Name="N5" Style="{StaticResource NavItem}" Tag="5" Checked="Navigate"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Margin="0,0,12,0"/><TextBlock Text="Environment"/></StackPanel></RadioButton>
     </StackPanel></ScrollViewer>
    </DockPanel>

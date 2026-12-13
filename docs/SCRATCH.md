@@ -23,7 +23,7 @@ flowchart LR
 ## How to run it
 
 1. Open **From scratch**. The chart initially shows a bundled experiment with 24 hand-authored illustrative passages. No real panel approval is claimed. Four per stage train the model and two per stage are held out. The first two settings control the next run.
-2. Select **Train from scratch**, or choose two .corpus.json files from the [human process](../HOLY_DATA_PROTOCOL.md). Keep source families disjoint across files. At least two training stages are required. Inputs are capped at 2,048 UTF-8 bytes per passage including its preface. Exact normalized body duplicates across the split are rejected. Near-duplicates require human checking.
+2. Select **Train from scratch**, or choose two .corpus.json files exported from **Training set** after the [human review](../HOLY_DATA_PROTOCOL.md). **Train a small model from scratch** on that page makes the two files for you. Keep source families disjoint across files. Stages run from 1 to 6; stage 6 (real world) passages have no preface and are read the same way in both preface arms. At least two training stages are required. Inputs are capped at 2,048 UTF-8 bytes per passage including its preface. Exact normalized body duplicates across the split are rejected. Near-duplicates require human checking.
 3. The app saves a .scratch.json under the local runs folder. Use **Run history** to reopen it. The file contains content digests, settings, orders and curves. Keep the corresponding corpora separately for reproduction. It stores neither private source documents nor model weights.
 
 ## Protocol

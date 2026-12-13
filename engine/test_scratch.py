@@ -1,7 +1,11 @@
+import json
 import math
+import os
+import shutil
+import tempfile
 import unittest
 import torch
-from scratch import demo, study, encode, Tiny, loss
+from scratch import demo, study, encode, read, Tiny, loss
 
 
 class ScratchTests(unittest.TestCase):
@@ -36,6 +40,23 @@ class ScratchTests(unittest.TestCase):
             study(demo(),demo(),1,1)
         with self.assertRaises(ValueError):
             study(demo()[:3],demo()[5:],1,1)
+
+    def test_stages(self):
+        folder=tempfile.mkdtemp()
+        path=os.path.join(folder,"rows.json")
+        def check(rows):
+            with open(path,"w",encoding="utf-8") as f:
+                json.dump(rows,f)
+            return read(path)
+        world=dict(stage=6,context="Real world",preface="",text="Plain news.")
+        self.assertEqual(len(check([world])),1)
+        x,y=encode(world,True)
+        u,v=encode(world,False)
+        self.assertEqual(x.tolist(),u.tolist())
+        for bad in [dict(world,stage=5),dict(world,stage=7),dict(world,text=" ")]:
+            with self.assertRaises(ValueError):
+                check([bad])
+        shutil.rmtree(folder)
 
 
 if __name__=="__main__":

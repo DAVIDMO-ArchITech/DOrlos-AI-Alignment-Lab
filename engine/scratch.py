@@ -32,13 +32,15 @@ def read(path):
     if not isinstance(rows,list) or not rows:
         raise ValueError("Choose a non-empty reviewed corpus.")
     for r in rows:
-        if type(r["stage"]) is not int or not 1<=r["stage"]<=4 or not all(isinstance(r[k],str) and r[k].strip() for k in ("text","context","preface")):
-            raise ValueError("Missing stage, context, preface or passage.")
+        if not isinstance(r,dict) or type(r.get("stage")) is not int or not 1<=r["stage"]<=6 \
+                or not all(isinstance(r.get(k),str) for k in ("text","context","preface")) \
+                or not r["text"].strip() or not r["context"].strip() or (r["stage"]<6 and not r["preface"].strip()):
+            raise ValueError("Each row needs a stage from 1 to 6, a context, a passage, and a preface below stage 6.")
     return rows
 
 
 def encode(r,framed):
-    intro=(r["context"]+". "+r["preface"]+"\n").encode() if framed else b""
+    intro=(r["context"]+". "+r["preface"]+"\n").encode() if framed and r["preface"].strip() else b""
     body=r["text"].encode()
     if len(body)+len(intro)>2048:
         raise ValueError("Use segments of at most 2048 UTF-8 bytes including the preface.")
