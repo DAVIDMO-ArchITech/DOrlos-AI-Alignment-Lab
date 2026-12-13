@@ -1,144 +1,49 @@
-# Holy Data Protocol (HDP) v0.1
+# Human review before training
 
-Bias-resistant training data curation with immutable audit trails.
+This implementation develops David M. Orlo's Holy Data Protocol into a local file workflow. Its purpose is to make editorial choices visible and contestable. A panel vote cannot guarantee neutrality or truth.
 
----
+## Who does what
 
-## Purpose
+Choose **Individual reviewers** for one writer and two independent editors, or **Panel delegates** for a writing team and two editing teams. Each team selects its own agreed submission and gives it to a delegate. The app stores one ID per team. Internal team deliberation is external. In both modes, a final panel of three or five adjudicators casts one vote per person and a separate publisher records the result.
 
-Create training data with full traceability: original → normalized → blind suggestions → adjudication → final. Every decision documented. History never deleted.
+~~~mermaid
+flowchart TD
+    O[Source and permission] --> W[First rewrite and context]
+    W --> A[Independent edit A]
+    W --> B[Independent edit B]
+    O --> J[Decision panel]
+    W --> J
+    A --> J
+    B --> J
+    J -->|No majority or Hold| H[Preserve decision and return for review]
+    J -->|Absolute majority for one candidate| P[Separate publisher]
+    P --> V[Verify packet checksum and vote]
+    V --> C[Stage, interpretation, preface and approved text]
+~~~
 
----
+## Example
 
-## Roles
+**Source.** Everyone knows the bus is always on time. “Great timing,” Sam said as the bus left early.
 
-| Role | Does | Cannot |
-|------|------|--------|
-| **Author** | Creates original material | Touch database |
-| **Normalizer (Team 1)** | Rewrites for neutrality | See suggestions or final decisions |
-| **Suggester A** | Proposes edits | See B's work or communicate with B |
-| **Suggester B** | Proposes edits | See A's work or communicate with A |
-| **Adjudicator (Team 2)** | Reviews all, votes on changes | Edit database directly |
-| **Transcriber** | Enters closed packets | Modify content |
+**First rewrite.** “Great timing,” Sam said as the bus left early.
 
-**Hard rule:** No one can both influence content AND commit records.
+**Reason.** The universal statement is unsupported. The quotation and observed event are retained. A reviewer should flag the missing sentence if it serves an intentional literary purpose.
 
----
+**Context.** Sarcasm. The speaker uses apparent praise to express frustration.
 
-## Workflow
+The editor's job is to distinguish observation, attribution, interpretation and uncertainty. Preserve original quotations separately from paraphrases. Removing descriptions of discrimination can distort the record. Mark historical setting or quoted prejudice where relevant and ask people familiar with the affected community to review ambiguous cases. Hold contested claims for evidence rather than voting factual questions into existence.
 
-```
-Original Text
-     ↓
-[Team 1: Normalize]
-     ↓
-Normalized Text
-     ↓
-┌────┴────┐
-↓         ↓
-[A edits] [B edits]  ← blind, independent
-↓         ↓
-└────┬────┘
-     ↓
-[Team 2: Adjudicate]
-     ↓
-Final Text + Decision Log
-     ↓
-[Transcriber: Commit]
-     ↓
-Closed Packet (immutable)
-```
+## Local handoffs
 
----
+1. Under **Human review → Prepare**, enter a permitted, short source passage, its source reference, contributor and writer IDs, the initial rewrite, a reason, the earliest stage and the interpretation. An optional previous SHA-256 links a correction to a prior packet. Use pseudonyms. Save the kit in a restricted folder.
+2. Keep owner.draft.json private. Give only A.request.json to editor A and only B.request.json to editor B. These contain the same base and context, a fingerprint and a lane. The other reviewer's suggestion, source text and identities are omitted. Do not use public issues for blind editing.
+3. Each reviewer selects **Suggest edits**, opens their own request and returns an edit file. An unchanged draft is acceptable. Check whether contextual information was removed or an opinion now reads as fact.
+4. Select **Decide** and open the owner draft, A edit and B edit in order. The decision panel compares the source, base, A and B, including the context and reasons. Collect ballots privately before entering them. Every vote names Base, A, B or Hold and a reason. More than half of all votes must select the same text. A split, a tie or a majority for Hold blocks training. If a combined version is needed, start a fresh review.
+5. The publisher enters a separate ID. The app saves a new .packet.json file containing the full decision and SHA-256. The chosen text comes directly from the candidate. Correct mistakes by creating a successor. Retain all restricted audit files.
+6. **Build corpus** checks the packet digest, decision, roles and candidate text and rejects held packets. Separately select training and held-out packets. Each .corpus.json contains stage, context, preface, approved text and packet digest. Inspect the output for personal information and licenses before training. Do not use copies of the same source in both sets.
 
-## Reason Codes
+## Limits and proposed improvements
 
-Tags for every adjudication decision:
+These are local files, not authenticated ballots or tamper-proof storage. The owner can see the original and all submissions. People can use aliases or discuss edits outside the tool. A person able to modify a file can recompute its checksum. The corpus is an editable derivative. The training worker cannot authenticate its source. Packet checks verify the files supplied together, not a complete history or revocation list.
 
-| Code | Use When |
-|------|----------|
-| `clarity` | Improves readability |
-| `factual_correction` | Fixes factual error |
-| `bias_reduction` | Removes loaded language |
-| `redundancy` | Cuts unnecessary repetition |
-| `intent_preservation` | Keeps meaning while improving form |
-
-No free-text explanations. Codes must be self-documenting.
-
----
-
-## Closed Packet Format
-
-Every committed packet contains:
-
-```json
-{
-  "identity": {
-    "segment_id": "seg_0001",
-    "created_utc": "2025-01-15T10:00:00Z",
-    "closed_utc": "2025-01-15T14:30:00Z"
-  },
-  "text_lineage": {
-    "original_text": "...",
-    "normalized_text": "...",
-    "final_text": "..."
-  },
-  "suggestions": {
-    "A_diffs": [...],
-    "B_diffs": [...]
-  },
-  "adjudication": {
-    "decisions": [...],
-    "reason_codes": [...]
-  },
-  "integrity": {
-    "hash_original": "sha256...",
-    "hash_final": "sha256...",
-    "hash_packet": "sha256..."
-  },
-  "provenance": {
-    "normalizer_ref": "pseudonymous_id",
-    "suggester_A_ref": "pseudonymous_id",
-    "suggester_B_ref": "pseudonymous_id",
-    "adjudicator_ref": "pseudonymous_id"
-  }
-}
-```
-
----
-
-## Correction Policy
-
-**No edits. Ever.**
-
-Found an error? Create a new packet with:
-- `supersedes`: ID of old packet
-- `correction_reason`: why
-
-Old packet stays in database as historical record.
-
----
-
-## Implementation (Simple)
-
-Use **Git**:
-- Main branch = canonical database
-- Protected: require PR, signed commits
-- CODEOWNERS: only transcribers merge to `/packets/`
-- GitHub Actions: validate schema + hashes on every PR
-
-No servers needed. Free. Immutable history built-in.
-
----
-
-## Why This Matters
-
-**For AI training:**
-- Full lineage enables alignment audits
-- Disagreement zones (A ≠ B) = high-information training signal
-
-**For humans:**
-- Audit trail survives decades
-- Applicable to: legal records, scientific data, constitutional documents
-
-**The insight:** Where A and B disagree reveals values, assumptions, hidden bias. That's the most valuable training data.
+Before using this in an organization, add independent identity checks, signed handoffs, private ballot collection, rights tracking, conflict-of-interest rules, published appeals, minority reports and random audits of both accepted and rejected passages. Track inter-rater disagreement separately from correctness. Compare source-preserving direct quotation with edited text in separate trials. Evaluate what information disappears during rewriting.

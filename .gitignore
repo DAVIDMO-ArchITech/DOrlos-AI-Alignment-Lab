@@ -1,0 +1,17 @@
+bin/
+obj/
+.venv/
+__pycache__/
+runs/
+results/
+publish/
+dist/
+*.packet.json
+*.draft.json
+*.request.json
+*.corpus.json
+*.edit.json
+ratings.json
+*.scratch.json
+.vs/
+*.user
