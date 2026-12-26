@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public partial class MainWindow
 {
@@ -29,7 +29,7 @@ public partial class MainWindow
     {
         try{
             var root=JsonSerializer.Deserialize<JsonElement>(File.ReadAllBytes(path));
-            if(root.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("Expected Alignment Lab results version 1.");
+            if(root.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("Expected AI Alignment Lab results version 1.");
             var dir=Path.GetDirectoryName(Path.GetFullPath(path))!;
             var queue=JsonSerializer.Deserialize<Blind[]>(File.ReadAllBytes(Path.Combine(dir,"blind.json")))!;
             var previous=Path.Combine(dir,"ratings.json");
@@ -178,7 +178,7 @@ public partial class MainWindow
     void Export(object sender,RoutedEventArgs e)
     {
         if(folder==null)return;
-        var save=new Microsoft.Win32.SaveFileDialog{Filter="Evidence archive|*.zip",FileName="AlignmentLab-"+Path.GetFileName(folder)};
+        var save=new Microsoft.Win32.SaveFileDialog{Filter="Evidence archive|*.zip",FileName="AIAlignmentLab-"+Path.GetFileName(folder)};
         if(save.ShowDialog(this)!=true)return;
         try{
             WriteEvidence(save.FileName);

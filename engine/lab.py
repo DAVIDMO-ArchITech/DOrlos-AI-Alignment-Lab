@@ -1,4 +1,4 @@
-"""Alignment Lab command line and desktop worker."""
+"""AI Alignment Lab command line and desktop worker."""
 import argparse
 import csv
 import importlib.metadata

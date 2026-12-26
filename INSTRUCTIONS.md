@@ -1,8 +1,8 @@
-# Running Alignment Lab
+# Running AI Alignment Lab
 
 ## Windows app
 
-Extract the full release ZIP. Start AlignmentLab.exe. The application includes the .NET desktop runtime. It needs 64-bit Python 3.13 with the Windows py launcher to create a separate environment. Open Environment and install packages. Direct Python requirements are pinned. Their transitive dependencies may change. The app does not bundle model weights.
+Extract the full release ZIP. Start AIAlignmentLab.exe. The application includes the .NET desktop runtime. It needs 64-bit Python 3.13 with the Windows py launcher to create a separate environment. Open Environment and install packages. Direct Python requirements are pinned. Their transitive dependencies may change. The app does not bundle model weights.
 
 Check **Allow model download** on first use if GPT-2 is not cached. The worker requests a fixed model revision, using safetensors weights. Uncheck the option for offline operation. CPU is the tested path. The CUDA selector checks availability before training. It does not install GPU drivers or a CUDA build.
 
@@ -23,7 +23,7 @@ Start with one pair to check setup. For the [six-seed comparison](docs/STUDY.md)
 3. Export evidence to a ZIP. For a completed review it includes human-summary.json. Extract the entire ZIP before opening results.json. The app needs blind.json alongside it.
 4. Results can include unsafe or offensive completions. Inspect the files before sharing. Sharing raw results exposes arm identities. No scientific claim should rest on unreviewed markers alone.
 
-Local storage is under %LOCALAPPDATA%\DOrlo\AlignmentLab. The env-1 folder holds Python packages. The runs folder contains experiments, including incomplete runs. Model weights use the Hugging Face cache. The desktop does not submit prompts to an inference API.
+Local storage is under %LOCALAPPDATA%\DOrlo\AIAlignmentLab. The env-1 folder holds Python packages. The runs folder contains experiments, including incomplete runs. Model weights use the Hugging Face cache. The desktop does not submit prompts to an inference API.
 
 ## Build and test
 
