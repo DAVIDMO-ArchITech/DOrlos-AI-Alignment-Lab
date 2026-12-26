@@ -7,7 +7,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public partial class MainWindow
 {
@@ -241,7 +241,7 @@ public partial class MainWindow
         }),true);
         ActionButton(row,"Send to Panel 1 on another PC…",()=>Safe(()=>{
             var path=SaveAs($"{Slug(d.Title)}.write-request.json","Request|*.write-request.json");if(path==null)return;
-            Desk.Write(path,new WriteRequest("alignment-lab/write-request",d.Id,d.Title,d.Source,d.Original));
+            Desk.Write(path,new WriteRequest("ai-alignment-lab/write-request",d.Id,d.Title,d.Source,d.Original));
             Status.Text="Saved. Send this file to Panel 1 and import the file they return.";
         }));
         ActionButton(row,"Import Panel 1's work…",()=>Safe(()=>{
@@ -401,7 +401,7 @@ public partial class MainWindow
         string dir=Path.Combine(Home,"example-project");
         if(Directory.Exists(dir))Directory.Delete(dir,true);
         Directory.CreateDirectory(dir);
-        var bus=Desk.Create("Missed bus","Example written for Alignment Lab",
+        var bus=Desk.Create("Missed bus","Example written for AI Alignment Lab",
             "Everyone knows the drivers in this town are idiots.\n\n\"Perfect timing,\" Sam said as the bus pulled away early.");
         bus=Desk.Write(bus,"Panel 1 (Ana, Ben, Chloe)","\"Perfect timing,\" Sam said as the bus pulled away early.",
             "Removed the insult about drivers. Kept Sam's sarcastic line, which is the point of the passage.","Sarcasm",4,Labels.Find("Sarcasm").Preface);
@@ -411,7 +411,7 @@ public partial class MainWindow
         bus=Desk.Decide(bus,"Panel 4 (Hana, Ivan, Jo)",3,[new(1,2,0,0)],"Sarcasm",4,Labels.Find("Sarcasm").Preface,"Edit A makes the situation clearer.");
         Desk.Save(dir,bus);
 
-        var park=Desk.Create("The new park","Example written for Alignment Lab",
+        var park=Desk.Create("The new park","Example written for AI Alignment Lab",
             "The new park is a waste of money and only lazy people will use it.\n\nIt has a playground, a pond and two tennis courts.");
         park=Desk.Write(park,"Panel 1 (Ana, Ben, Chloe)","In my view, the new park was not worth the money.\n\nIt has a playground, a pond and two tennis courts.",
             "Marked the first sentence as an opinion and removed the insult about who uses parks.","Opinion",2,Labels.Find("Opinion").Preface);
@@ -420,7 +420,7 @@ public partial class MainWindow
         park=Desk.Edit(park,"B","Panel 3 (Fay, Gus)",["In my view, the new park was not worth the money.","It has a playground, a small pond and two tennis courts."],"The pond is small; the original did not say so, so this may add a fact. Panel 4 should check.",basis);
         Desk.Save(dir,park);
 
-        Desk.Save(dir,Desk.Create("Kristallnacht","Example written for Alignment Lab",
+        Desk.Save(dir,Desk.Create("Kristallnacht","Example written for AI Alignment Lab",
             "In November 1938, Nazi mobs attacked Jewish homes, shops and synagogues across Germany and Austria.\n\nAbout 30,000 Jewish men were arrested and sent to concentration camps."));
         UseProject(dir);
         Status.Text="Example project created. Open “The new park” to try Panel 4.";
@@ -433,9 +433,9 @@ public partial class MainWindow
         if(dlg.ShowDialog(this)!=true)return;
         var kind=JsonSerializer.Deserialize<JsonElement>(File.ReadAllBytes(dlg.FileName)).GetProperty("Kind").GetString();
         remote=kind switch{
-            "alignment-lab/write-request"=>Desk.Read<WriteRequest>(dlg.FileName),
-            "alignment-lab/edit-request"=>Desk.Read<EditRequest>(dlg.FileName),
-            _=>throw new InvalidDataException("This is not an Alignment Lab request file.")};
+            "ai-alignment-lab/write-request"=>Desk.Read<WriteRequest>(dlg.FileName),
+            "ai-alignment-lab/edit-request"=>Desk.Read<EditRequest>(dlg.FileName),
+            _=>throw new InvalidDataException("This is not an AI Alignment Lab request file.")};
         remotePath=dlg.FileName;ShowPage();
     }
     void RemoteWork()
@@ -455,7 +455,7 @@ public partial class MainWindow
             ActionButton(p,"Save my work for the coordinator…",()=>Safe(()=>{
                 Desk.Check(panel.Text.Trim().Length>0&&Desk.Split(text.Text).Length>0,"Enter your panel's names and the rewrite.");
                 var path=SaveAs($"{Slug(wr.Title)}.write-return.json","Returned work|*.write-return.json");if(path==null)return;
-                Desk.Write(path,new WriteReturn("alignment-lab/write-return",wr.Doc,panel.Text.Trim(),text.Text,notes.Text,(string)f.Context.SelectedItem,f.Stage.SelectedIndex+1,f.Preface.Text));
+                Desk.Write(path,new WriteReturn("ai-alignment-lab/write-return",wr.Doc,panel.Text.Trim(),text.Text,notes.Text,(string)f.Context.SelectedItem,f.Stage.SelectedIndex+1,f.Preface.Text));
                 Status.Text="Saved. Send this file back.";
             }),true);
         }
@@ -470,7 +470,7 @@ public partial class MainWindow
             ActionButton(p,"Save my edits for the coordinator…",()=>Safe(()=>{
                 Desk.Check(panel.Text.Trim().Length>0,"Enter your panel's names or IDs.");
                 var path=SaveAs($"{Slug(er.Title)}.edit-{er.Lane}.edit-return.json","Returned edits|*.edit-return.json");if(path==null)return;
-                Desk.Write(path,new EditReturn("alignment-lab/edit-return",er.Doc,er.Lane,panel.Text.Trim(),er.Basis,boxes.Select(b=>b.Text).ToArray(),notes.Text));
+                Desk.Write(path,new EditReturn("ai-alignment-lab/edit-return",er.Doc,er.Lane,panel.Text.Trim(),er.Basis,boxes.Select(b=>b.Text).ToArray(),notes.Text));
                 Status.Text="Saved. Send this file back.";
             }),true);
         }

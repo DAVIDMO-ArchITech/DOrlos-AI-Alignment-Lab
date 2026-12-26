@@ -1,4 +1,4 @@
-using AlignmentLab;
+using AIAlignmentLab;
 using System.Text.Json;
 
 int passed=0;
@@ -71,7 +71,7 @@ Assert(swap.Count==3&&swap[0]==(Change.Removed,"In my view, ")&&swap[1]==(Change
 Assert(string.Concat(swap.Where(p=>p.Kind!=Change.Removed).Select(p=>p.Text))=="I think the park","added and unchanged text rebuild the edit");
 
 // Files round-trip
-string dir=Path.Combine(Path.GetTempPath(),"alignment-lab-test-"+Guid.NewGuid().ToString("N"));
+string dir=Path.Combine(Path.GetTempPath(),"ai-alignment-lab-test-"+Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(dir);
 try{
     Desk.Save(dir,approved);

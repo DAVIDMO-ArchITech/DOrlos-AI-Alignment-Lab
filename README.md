@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="Alignment Lab flask">
+<img src="docs/images/icon.png" width="112" alt="AI Alignment Lab flask">
 
-# D.Orlo's Alignment Lab
+# D.Orlo's AI Alignment Lab
 
 **What if we raised an AI the way we raise a child, instead of patching it after it has already read everything?**
 
 An open research idea, a set of diagrams, and a free Windows workbench for testing it.
 
-[![Download](https://img.shields.io/badge/Download-Windows%20x64-097D74?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/download/v1.0.0/DOrlos-Alignment-Lab-v1.0.0-win-x64.zip)
-[![Discuss the idea](https://img.shields.io/badge/Discuss%20the%20idea-GitHub%20Discussions-1676DA?style=for-the-badge&logo=github)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions)
+[![Download](https://img.shields.io/badge/Download-Windows%20x64-097D74?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/releases/latest)
+[![Discuss the idea](https://img.shields.io/badge/Discuss%20the%20idea-GitHub%20Discussions-1676DA?style=for-the-badge&logo=github)](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/discussions)
 
-[![Latest release](https://img.shields.io/github/v/release/DAVIDMO-ArchITech/DOrlos-Alignment-Lab?color=1676DA)](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab?color=1676DA)](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-6A717B)](LICENSE)
 
 </div>
@@ -47,7 +47,7 @@ The beginning matters most, and it needs more than one person. No single reviewe
 
 Why two blind edit panels? If one panel misses something, the other one has a second, independent chance to catch it. When both panels make the same change, it is probably needed. When they disagree, Panel 4 can see why. Giving Panel 4 the untouched original means a rewrite that quietly drops a fact or changes the meaning is easy to spot.
 
-**Open questions for discussion:** Who gets to sit on a panel? How do we keep a panel from sharing a blind spot? What should happen to texts no panel can agree on? [Join the discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions). The [full protocol](HOLY_DATA_PROTOCOL.md) has a worked example.
+**Open questions for discussion:** Who gets to sit on a panel? How do we keep a panel from sharing a blind spot? What should happen to texts no panel can agree on? [Join the discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/discussions). The [full protocol](HOLY_DATA_PROTOCOL.md) has a worked example.
 
 ## Context before content
 
@@ -139,7 +139,7 @@ Panels 2 and 3 work only from Panel 1's version. For strict blindness, send each
 
 ### Download and run
 
-1. [Download the x64 ZIP](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/releases/latest), extract the whole folder and run **AlignmentLab.exe**. The .NET runtime is included. The build is unsigned, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
+1. [Download the x64 ZIP](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/releases/latest), extract the whole folder and run **AIAlignmentLab.exe**. The .NET runtime is included. The build is unsigned, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
 2. The idea pages, **Review desk**, **Training set** and **Learning curves** work right away.
 3. For **From scratch** and the **GPT-2 study**, install 64-bit [Python 3.13](https://www.python.org/downloads/) first, then choose **Environment → Install Python packages** in the app. This sets up a separate environment with PyTorch, which needs internet access and a few GB of disk space.
 
@@ -156,12 +156,12 @@ Small CPU experiments can't settle a question about models trained on trillions 
 
 ## How you can help
 
-- **Challenge the idea.** Where would panels fail? What would a model raised this way be bad at? [Start a discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions).
+- **Challenge the idea.** Where would panels fail? What would a model raised this way be bad at? [Start a discussion](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/discussions).
 - **Run a real panel.** Use the review desk on a few documents with friends or colleagues and share what was hard.
 - **Scale it up.** If you have GPUs, the from-scratch experiment is the one most worth running bigger.
 - **Point us to research.** Especially work on curriculum learning, conditional pretraining and data curation.
 
-[Report an issue](https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/issues/new) · [Original project history](archive/pre-lab/ORIGIN.md) · Build from source with the .NET 11 SDK and Python 3.13: see [the developer instructions](INSTRUCTIONS.md#build-and-test). Rebuild the README figures with `python tools/figures.py` (needs matplotlib).
+[Report an issue](https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/issues/new) · [Original project history](archive/pre-lab/ORIGIN.md) · Build from source with the .NET 11 SDK and Python 3.13: see [the developer instructions](INSTRUCTIONS.md#build-and-test). Rebuild the README figures with `python tools/figures.py` (needs matplotlib).
 
 ## License
 

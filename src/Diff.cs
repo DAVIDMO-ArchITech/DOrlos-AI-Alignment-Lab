@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public enum Change{Same,Added,Removed}
 

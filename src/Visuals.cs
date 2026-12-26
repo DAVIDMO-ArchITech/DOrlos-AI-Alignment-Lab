@@ -7,7 +7,7 @@ using System.Windows.Shapes;
 using Microsoft.Win32;
 using Path=System.IO.Path;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public partial class MainWindow
 {

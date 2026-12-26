@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 /// <summary>A context label: what a passage is, which stage it belongs to and the preface read before it.</summary>
 public record Label(string Name,int Stage,string Preface);
@@ -114,7 +114,7 @@ public static class Desk
         var w=Current(d).Write;
         Check(w!=null,"Panel 1 has not submitted a rewrite yet.");
         Check(lane is "A" or "B","Unknown edit panel.");
-        return new("alignment-lab/edit-request",d.Id,d.Title,lane,Fingerprint(w!),w!.Passages,w.Context,w.Stage,w.Preface);
+        return new("ai-alignment-lab/edit-request",d.Id,d.Title,lane,Fingerprint(w!),w!.Passages,w.Context,w.Stage,w.Preface);
     }
 
     public static Doc Edit(Doc d,string lane,string panel,string[] passages,string notes,string basis)

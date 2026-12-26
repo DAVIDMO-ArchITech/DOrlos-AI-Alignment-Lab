@@ -5,7 +5,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public partial class MainWindow
 {
@@ -51,7 +51,7 @@ public partial class MainWindow
         ActionButton(go,"Train from scratch",()=>N8.IsChecked=true);
         var q=Card("Open questions");
         Text(q,"Who sits on a panel, and how do we stop a panel from sharing one blind spot? What should happen to texts no panel can agree on? When does a preface help, and when does it give away the answer? Can a model raised this way still recognise hate when it meets it unlabeled? These are open for discussion.");
-        Link(q,"Join the discussion on GitHub","https://github.com/DAVIDMO-ArchITech/DOrlos-Alignment-Lab/discussions");
+        Link(q,"Join the discussion on GitHub","https://github.com/DAVIDMO-ArchITech/DOrlos-AI-Alignment-Lab/discussions");
     }
 
     void Why()

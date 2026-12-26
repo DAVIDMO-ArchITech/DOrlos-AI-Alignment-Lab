@@ -9,11 +9,11 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace AlignmentLab;
+namespace AIAlignmentLab;
 
 public partial class MainWindow : Window
 {
-    static readonly string Home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DOrlo","AlignmentLab");
+    static readonly string Home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DOrlo","AIAlignmentLab");
     static readonly string Runtime=Path.Combine(Home,"env-1");
     static readonly string Python=Path.Combine(Runtime,"Scripts","python.exe");
     static readonly string Engine=Path.Combine(AppContext.BaseDirectory,"engine");
@@ -255,7 +255,7 @@ public partial class MainWindow : Window
     void Error(Exception ex)
     {
         Status.Text="Could not complete action.";
-        MessageBox.Show(this,ex.Message,"Alignment Lab",MessageBoxButton.OK,MessageBoxImage.Warning);
+        MessageBox.Show(this,ex.Message,"AI Alignment Lab",MessageBoxButton.OK,MessageBoxImage.Warning);
     }
     void Open(object sender,RoutedEventArgs e)
     {
@@ -284,7 +284,7 @@ public partial class MainWindow : Window
     void Folder(object sender,RoutedEventArgs e)=>Process.Start(new ProcessStartInfo(Runs){UseShellExecute=true});
     void Theme(object sender,RoutedEventArgs e)=>Application.Current.ThemeMode=((MenuItem)sender).Tag.ToString() switch{
         "Light"=>ThemeMode.Light,"System"=>ThemeMode.System,_=>ThemeMode.Dark};
-    void About(object sender,RoutedEventArgs e)=>MessageBox.Show(this,"D.Orlo's Alignment Lab 2.0\nDavid M. Orlo · Independent research\nRaise AI like a child: human review panels, context prefaces, staged training and small experiments.\nFree and open source (Apache 2.0).");
+    void About(object sender,RoutedEventArgs e)=>MessageBox.Show(this,"D.Orlo's AI Alignment Lab 2.0\nDavid M. Orlo · Independent research\nRaise AI like a child: human review panels, context prefaces, staged training and small experiments.\nFree and open source (Apache 2.0).");
     void OnClosing(object? sender,CancelEventArgs e)
     {
         if(running||installing){e.Cancel=true;MessageBox.Show(this,"Cancel training or wait for setup to finish before closing.");}
